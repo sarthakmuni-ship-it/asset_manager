@@ -49,7 +49,7 @@ class AuditLogModel(Base):
     old_status = Column(Enum(StatusEnum), nullable=True)
     new_status = Column(Enum(StatusEnum), nullable=False)
     employee_id = Column(Integer, ForeignKey("users.id"), nullable=True)
-    timestamp = Column(DateTime, default=datetime.now)
+    timestamp = Column(DateTime, default=datetime.utcnow)
     notes = Column(Text, nullable=True)
     expected_return_date = Column(DateTime, nullable=True)
 

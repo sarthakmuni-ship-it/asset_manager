@@ -4,7 +4,7 @@ from src.utils.settings import settings
 
 Base = declarative_base()
 
-engine = create_async_engine(url=settings.DB_CONNECTION, pool_pre_ping=True)
+engine = create_async_engine(url=settings.DB_CONNECTION)
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine, 
